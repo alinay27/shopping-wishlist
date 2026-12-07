@@ -1,0 +1,11 @@
+{
+    "manifest_version": 3,
+    "name": "Shopping Wishlist",
+    "description": "Save products from shopping websites to your own wishlists!",
+    "version": "1.0",
+    "action": {
+        "default_popup": "popup/popup.html"
+    },
+    "permissions": ["activeTab", "scripting", "storage"]
+}
+

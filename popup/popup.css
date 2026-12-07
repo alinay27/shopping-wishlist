@@ -1,0 +1,27 @@
+body {
+    width: 300px;
+    padding: 20px;
+    background-color:white;
+    color: rgb(0, 68, 110);
+}
+
+h1 {
+    font-size: 24px;
+    margin-top: 0;
+}
+
+p {
+    font-size: 14px;
+    color: rgb(0, 68, 110);
+}
+
+button {
+    width: 100%;
+    padding:12px;
+    background-color: rgb(66, 118, 176);
+    color:white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
