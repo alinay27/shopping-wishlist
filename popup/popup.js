@@ -1,12 +1,31 @@
 document.addEventListener("DOMContentLoaded", function() {
     console.log("This is a working popup!")
-    const results = await chrome.scripting.executeScript({
-        target:
-    })
-
     const saveButton = document.getElementById("save-item");
+    
+    saveButton.addEventListener("click", async function() {
+        const tabs = await chrome.tabs.query({
+            active: true,
+            currentWindow: true
+        });
+        const tab = tabs[0];
 
-    saveButton.addEventListener("click", function() {
-        alert("You saved an item!");
+        const results = await chrome.scripting.executeScript({
+            target: { tabId: tab.id},
+            files: ["scripts/content.js"]
+        });
+
+        const product = results[0].result;
+
+        document.getElementById("product-title").textContent = product.title;
+        document.getElementById("product-url").textContent = product.url;
+
+        console.log(product);
+        
     });
+});
+
+    
+
+
+    
 });
