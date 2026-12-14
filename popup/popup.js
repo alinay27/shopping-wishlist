@@ -25,6 +25,16 @@ document.addEventListener("DOMContentLoaded", function() {
         document.getElementById("product-url").textContent = product.url;
 
         console.log(product);
-        
+
+        const data = await chrome.storage.local.get({
+            items: []
+        });
+        const items = data.items;
+
+        items.push(product);
+        await chrome.storage.local.set({
+            items: items
+        });
+        alert("Item saved!");
     });
 });
