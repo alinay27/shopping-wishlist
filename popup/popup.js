@@ -1,40 +1,58 @@
 document.addEventListener("DOMContentLoaded", function() {
-
-    console.log("This is a working popup!");
-
     const saveButton = document.getElementById("save-item");
-    
-    saveButton.addEventListener("click", async function() {
 
+    saveButton.addEventListener("click", async function() {
         const tabs = await chrome.tabs.query({
             active: true,
             currentWindow: true
         });
 
         const tab = tabs[0];
-
         const results = await chrome.scripting.executeScript({
-            target: { tabId: tab.id},
+            target: {tabId: tab.id},
             files: ["scripts/content.js"]
         });
 
         const product = results[0].result;
+        const productImage = document.getElementById("product-image");
+
+        if (product.image) {
+            productImage.src = product.image;
+            productImage.hidden = false;
+        } else {
+            productImage.hidden = true;
+        }
 
         document.getElementById("product-title").textContent = product.title;
-        
-        document.getElementById("product-url").textContent = product.url;
+        const productLink = document.getElementById("product-url");
+        productLink.href = product.url;
+        productLink.textContent = "View Original Product";
 
         console.log(product);
 
         const data = await chrome.storage.local.get({
             items: []
         });
+
         const items = data.items;
 
         items.push(product);
+
         await chrome.storage.local.set({
             items: items
         });
+
         alert("Item saved!");
     });
+
+    const viewButton = document.getElementById("view-wishlist");
+
+    viewButton.addEventListener("click", function() {
+
+        chrome.tabs.create({
+            url: chrome.runtime.getURL("dashboard/dashboard.html")
+        });
+
+    });
+
 });
