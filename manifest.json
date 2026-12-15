@@ -1,6 +1,6 @@
 {
     "manifest_version": 3,
-    "name": "Shopping Wishlist",
+    "name": "Covet",
     "description": "Save products from shopping websites to your own wishlists!",
     "version": "1.0",
     "permissions": [
@@ -8,8 +8,12 @@
         "scripting",
         "storage"
     ],
+    "icons": {
+        "16": "images/logoImage.png"
+    },
     "action": {
-        "default_popup": "popup/popup.html"
+        "default_popup": "popup/popup.html",
+        "default_icon": "images/logoImage.png"
     }
 }
 

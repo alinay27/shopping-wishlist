@@ -1,27 +1,132 @@
+* {box-sizing: border-box;}
+
 body {
-    width: 300px;
-    padding: 20px;
-    background-color:white;
-    color: rgb(0, 68, 110);
+    width: 320px;
+    padding: 15px;
+    background-color: #faf9f6;
+    color: #292a25;
+    font-family: Arial, sans-serif;
 }
 
 h1 {
-    font-size: 24px;
-    margin-top: 0;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: 400;
+    margin: 0 0 8px;
 }
 
-p {
-    font-size: 14px;
-    color: rgb(0, 68, 110);
+.subtitle {
+    font-size: 12px;
+    color: #77796e;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 34px;
+    font-style: italic;
+    font-weight: 400;
+    margin: 0 0 8px;
+}
+
+#product-image {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    background-color: #eeede8;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+#product-title {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0 0 8px;
+}
+
+#product-url {
+    display: block;
+    font-size: 12px;
+    color: #78866b;
+    margin-bottom: 16px;
+}
+
+#product-url:hover {text-decoration: underline;}
+
+.collection-field {
+    margin-top: 18px;
+    margin-bottom: 18px;
+}
+
+.collection-field label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #77796e;
+    margin-bottom: 8px;
+}
+
+#collection-select {
+    width: 100%;
+    padding: 12px;
+    background-color: #ffffff;
+    color: #292a25;
+    border: 1px solid #d8d8cf;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#collection-select:focus {
+    outline: 1px solid #78866b;
+    border-color: #78866b;
 }
 
 button {
     width: 100%;
-    padding:12px;
-    background-color: rgb(66, 118, 176);
-    color:white;
-    border: none;
-    border-radius: 8px;
+    padding: 12px;
+    margin-top: 8px;
+    background-color: #292a25;
+    color: white;
+    font-size: 13px;
+    border:none;
+    border-radius: 6px;
     cursor: pointer;
-    font-size: 14px;
+}
+
+#save-item {
+    background-color: #292a25;
+    color: white;
+    border: 1px solid #292a25;
+    margin-bottom: 10px;
+}
+
+#save-item:hover {
+    background-color: #484b40;
+}
+
+#save-item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#view-wishlist {
+    background-color: transparent;
+    color: #292a25;
+    border: 1px solid #c8c9bf;
+}
+
+#view-wishlist:hover {
+    background-color: #eae8e1;
+}
+
+#status-message {
+    font-size: 12px;
+    color: #65765a;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 0;
 }
