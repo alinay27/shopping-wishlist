@@ -20,7 +20,25 @@ document.addEventListener("DOMContentLoaded", async function(){
         title.className = "product-title";
         title.textContent = product.title;
         
+        const link = document.createElement("a");
+        link.href = product.url;
+        link.className = "product-url"
+        link.textContent = "View Product";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "Remove";
+
+        removeButton.addEventListener("click", async function () {
+            items.splice(index,1);
+            await chrome.storage.local.set({items: items});
+            location.reload();
+        })
         card.appendChild(title);
+        card.appendChild(link);
+        card.appendChild(removeButton);
+
         grid.appendChild(card);
     });
 });
