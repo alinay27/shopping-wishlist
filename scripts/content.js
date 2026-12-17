@@ -1,6 +1,12 @@
 function extractProduct() {
     const imageMeta = document.querySelector('meta[property="og:image"]');
-    let image = imageMeta ? imageMeta.content: "";
+    let image;
+    if (imageMeta) {
+        image = imageMeta.content;
+    } else {
+        image = "";
+    }
+    
     if (!image){
         const productImage = document.querySelector("#product-images img");
         if (productImage){

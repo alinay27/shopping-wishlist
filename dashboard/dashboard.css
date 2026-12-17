@@ -4,7 +4,7 @@ body{
     padding: 30px;
     background-color: #faf9f6;
     color: #292a25;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: inherit, Helvetica, sans-serif;
 }
 
 h1{
@@ -65,10 +65,10 @@ h2{
 
 .product-url{
     display: block;
-    color: #787878;
+    color: #68765c;
     font-size: 12px;
     text-decoration: none;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .product-url:hover{
@@ -77,14 +77,16 @@ h2{
 
 .product-card button{
     width: 100%;
-    padding: 8px;
-    background-color: transparent;
-    border: 1px solid #c8c9bf;
+    padding: 9px;
+    background-color: #f5f4f0;
+    border: none;
     border-radius: 5px;
-    color: #292a25;
+    color: #77796e;
+    font-size: 12px;
     cursor: pointer;
 }
 
 .product-card button:hover{
     background-color: #eae8e1;
+    color: #292a25;
 }

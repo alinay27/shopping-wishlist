@@ -42,7 +42,8 @@ document.addEventListener("DOMContentLoaded", function() {
             items: items
         });
 
-        alert("Item saved!");
+        saveButton.textContent = "Saved";
+        saveButton.disabled = true;
     });
 
     const viewButton = document.getElementById("view-wishlist");
